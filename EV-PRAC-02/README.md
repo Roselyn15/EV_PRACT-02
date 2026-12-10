@@ -25,7 +25,7 @@ Desde la carpeta EV-PRAC-02, ejecutar dos veces el mismo comando:
 
 La segunda pasada es necesaria para que hyperref actualice los marcadores del PDF (archivo main.out). El resultado es main.pdf (4 páginas). Los avisos Underfull hbox son solo de espaciado en las tablas y no afectan el resultado.
 
-Los archivos auxiliares (.aux, .log, .out) se generan al compilar y están excluidos con .gitignore.
+Los archivos auxiliares (.aux, .log, .out) se generan al compilar. No deben subirse al repositorio.
 
 ## Autoría
 
