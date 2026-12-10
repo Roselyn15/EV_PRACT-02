@@ -1,0 +1,166 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ulem}
+\usepackage{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\title{EV-PRAC-02 --- SUM\\Transcripción fiel de las hojas escritas en clase}
+\author{Roselyn Andreina Sánchez Centeno}
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+%==========================================================
+\section*{Hoja 1 de 3}
+
+Fecha: 09/12/2026\\
+Nombre: Roselyn Andreina Sánchez Centeno\\
+Curso: 4to ``B''
+
+\begin{center}\textbf{\large EV-PRAC-02 - SUM}\end{center}
+
+\textbf{T1. Clasificación}
+
+\begin{longtable}{|p{0.9cm}|p{3.4cm}|p{11.3cm}|}
+\hline
+\textbf{ID} & \textbf{Clasificación} & \textbf{Justificación}\\\hline
+R01 & Funcional & Describe una función que el sistema ejecuta: registrar cada entrega leyendo el código de la receta y la cédula del paciente\\\hline
+R02 & Requisito de Dominio & Regla de la normativa sanitaria nacional (receta especial vigente del médico especializado) que el sistema debe cumplir, no nace de ningún usuario sino del dominio\\\hline
+R03 & No Funcional\newline (Eficiencia de desempeño) & Fija un tiempo medible (menos de 60 s en el 95\% de los casos) con tres puestos concurrentes.\\\hline
+R04 & Restricción & Impone el medio para obtener datos de afiliados: el servicio web que el sistema de afiliación zonal ya ofrece\\\hline
+R05 & No Funcional\newline (Capacidad de interacción) & Medible: una auxiliar sin capacitación registra su primera entrega en menos de 3 min usando solo la ayuda de pantalla\\\hline
+R06 & No Funcional Seguridad\newline (confidencialidad) & Exige cifrado y acceso solo del personal autorizado a diagnósticos y medicación. Lo exigido es una cualidad de seguridad.\\\hline
+R07 & No funcional Fiabilidad\newline (disponibilidad) & Seguir operando hasta 8 h sin internet y recuperar la consistencia al sincronizar cuando vuelva la conexión\\\hline
+R08 & Restricción \newline \sout{de} \sout{pro} tecnológica & Impone el framework web que mantiene TI zonal y su servidor; limita la solución, no describe una función.\\\hline
+R09 & Restricción\newline de proyecto & Plazo (antes del 31/03/2027) y presupuesto (máx 12 000 USD): acotan el proyecto, no el producto\\\hline
+R10 & No requisito & Describe la situación actual (cuaderno y cuadre manual los viernes); es contexto del problema y no dice qué debe hacer.\\\hline
+R11 & Funcional & Describe que el sistema genera un reporte mensual de consumo por medicamento\\\hline
+\end{longtable}
+
+%==========================================================
+\bigskip\hrule\bigskip
+
+\begin{longtable}{|p{0.9cm}|p{2.6cm}|p{12.1cm}|}
+\hline
+R12 & Funcional & El sistema emite un aviso cuando la existencia baja del mínimo \sout{requer} definido para cada medicamento\\\hline
+R13 & Funcional & Consulta de medicamentos disponibles por los pacientes ``Aplicación nativa Android e IOS'' es una solución ya impuesta dentro del enunciado y choca con R08 y R09\\\hline
+\end{longtable}
+
+\textbf{T2. MoSCoW}
+
+\begin{longtable}{|p{0.9cm}|p{1.8cm}|p{12.9cm}|}
+\hline
+\textbf{ID} & \textbf{Categoría} & \textbf{Justificación}\\\hline
+R01 & Must & Es el núcleo del sistema (registro entregas); votos: 5-5-4-4, el mayor puntaje (4,70). R02, R03, R06 y R12 dependen de que exista el registro\\\hline
+R02 & Must & Normativa sanitaria nacional, el coordinador de calidad dice que ``no se negocia''. No depende de votos\\\hline
+R06 & Must & Ley Orgánica de Protección de Datos Personales, ``no se negocia'' ya que se almacenan diagnósticos y recetas (datos de salud.)\\\hline
+R07 & Must & La auxiliar: ``la luz y el internet se van casi todas las semanas, sin R07 el sistema se detendría cada semana y volverían al cuaderno. Puntaje 3,90 teniendo el segundo más votado.\\\hline
+R11 & Must & Sin el reporte mensual de consumo por medicamento, la médica no podría solicitar la reposición al nivel zonal, es parte del objetivo del sistema.\\\hline
+R03 & Should & Importante por los 120 pacientes de los lunes de feria (A:5) pero M votó 3 y C 2. Carga: 120 $\times$ 60 s = h de atención: con 3 puestos son 40 min por puesto así que el sistema puede operarlo sin cumplirlo exactamente desde el día uno.\\\hline
+R12 & Should & M y A votaron 4 (3,70) y evita quiebres entre pedidos mensuales, pero R11 ya cubre esa solicitud mensual. Depende de que el inventario esté en el sistema y de cumplir un mínimo del producto en el inventario.\\\hline
+R05 & Could & Puntaje: 3,00: M y C votaron 2. La ayuda en pantalla es deseable pero los auxiliares pueden capacitar y su ausencia no impide dispensar.\\\hline
+\end{longtable}
+
+%==========================================================
+\section*{Hoja 2 de 3}
+
+\begin{longtable}{|p{0.9cm}|p{1.6cm}|p{13.1cm}|}
+\hline
+R13 & Won't & Puntaje 2,60 el menor: solo M la apoya; A, C y T votaron 1: T una app nativa para dos plataformas no cabe en el plazo ni en 12 000 USD y choca con R08. Además necesita inventario confiable y conexión. Se pospone, no se descarta\\\hline
+\end{longtable}
+
+\textbf{T3 Votación ponderada}
+
+\begin{longtable}{|p{1.0cm}|p{12.3cm}|p{1.5cm}|}
+\hline
+\textbf{ID} & \textbf{Operación completa} & \textbf{P}\\\hline
+R01 & 0,4 $\times$ 5 + 0,3 $\times$ 5 + 0,2 $\times$ 4 + 0,1 $\times$ 4 = 2,00 + 1,50 + 0,80 + 0,40 & 4,70\\\hline
+R02 & 0,4 $\times$ 4 + 0,3 $\times$ 2 + 0,2 $\times$ 5 + 0,1 $\times$ 3 = 1,60 + 0,60 + 1,00 + 0,30 & 3,50\\\hline
+R03 & 0,4 $\times$ 3 + 0,3 $\times$ 5 + 0,2 $\times$ 2 + 0,1 $\times$ 3 = 1,20 + 1,50 + 0,40 + 0,30 & 3,40\\\hline
+R05 & 0,4 $\times$ 2 + 0,3 $\times$ 5 + 0,2 $\times$ 2 + 0,1 $\times$ 3 = 0,80 + 1,50 + 0,40 + 0,30 & 3,00\\\hline
+R06 & 0,4 $\times$ 3 + 0,3 $\times$ 2 + 0,2 $\times$ 5 + 0,1 $\times$ 4 = 1,20 + 0,60 + 1,00 + 0,40 & 3,20\\\hline
+R07 & 0,4 $\times$ 4 + 0,3 $\times$ 5 + 0,2 $\times$ 3 + 0,1 $\times$ 2 = 1,60 + 1,50 + 0,60 + 0,20 & 3,90\\\hline
+R11 & 0,4 $\times$ 5 + 0,3 $\times$ 2 + 0,2 $\times$ 4 + 0,1 $\times$ 2 = 2,00 + 0,60 + 0,80 + 0,20 & 3,60\\\hline
+R12 & 0,4 $\times$ 4 + 0,3 $\times$ 4 + 0,2 $\times$ 3 + 0,1 $\times$ 3 = 1,60 + 1,20 + 0,60 + 0,30 & 3,70\\\hline
+R13 & 0,4 $\times$ 5 + 0,3 $\times$ 1 + 0,2 $\times$ 1 + 0,1 $\times$ 1 = 2,00 + 0,30 + 0,20 + 0,10 & 2,60\\\hline
+\end{longtable}
+
+\textbf{Orden de mayor a menor}
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+\hline
+Lugar & 1° & 2° & 3° & 4° & 5° & 6° & 7° & 8° & 9°\\\hline
+Req. & R01 & R07 & R12 & R11 & R02 & R03 & R06 & R05 & R13\\\hline
+P & 4,70 & 3,90 & 3,70 & 3,60 & 3,50 & 3,40 & 3,20 & 3,00 & 2,60\\\hline
+MoSCoW & Must & Must & Should & Must & Must & Should & Must & Could & Won't\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{Diferencias entre el orden por puntaje y la tabla MoSCoW}
+
+1. R02 y R06 son Must pero quedan 5° y 7°, por debajo de R12 (3,70) y de R03 (3,40) que son Should. Causa: la votación mide valor percibido (A les dio 2 a ambos) y MoSCoW incorpora obligaciones legales: la normativa sanitaria y LOPDP no se negocian así que ningún puntaje les baja el MUST.
+
+%==========================================================
+\bigskip\hrule\bigskip
+
+2. R12 (3,70) supera a R11 (3,60) pero es Should y R11 es Must. Causa: Sin reporte mensual la médica no puede pedir la reposición, el aviso de mínimo mejora la gestión entre pedidos, pero no bloquea la reposición.
+
+3. R13 tiene el voto máximo del interesado con mayor peso pero igual es Won't. El puntaje bajo (2,60) coincide con MoSCoW, pero la razón decisiva son las restricciones R08 y R09 que la votación no refleja
+
+\textbf{T4. Conflictos y negociación}
+
+Conflicto 1: Control de receta especial frente a velocidad del registro
+
+\begin{longtable}{|p{2.4cm}|p{13.6cm}|}
+\hline
+Requisitos & R02 y R03 (con R01)\\\hline
+Partes y posiciones & A: revisar la receta especial y la cédula en cada entrega la retrasa; si registrar pasa de un minuto la fila llega a la calle. C: R02 ``no se negocia.''\\\hline
+Tipo & De intereses (rapidez frente a cumplimiento con un componente de datos: A habla de cada entrega pero R02 solo aplica a psicotrópicos y estupefacientes.\\\hline
+Resolución & Win-win. El sistema lee la receta una sola vez (R-01) y exige validar la receta especial solo cuando incluye psicotrópicos y estupefacientes, verificando el código en pantalla. C: gana control obligatorio y registrado en el 100\% de las entregas controladas. A gana: ninguna revisión manual en entregas comunes. C cede: acepta el control por marca de catálogo en vez de la revisión continua. A cede: acepta un paso obligatorio extra en controladas que puede superar los 60 s.\\\hline
+Cambio en MoSCoW & R02 sigue siendo Must (precisado, solo controlado)\newline R03 sigue siendo Should su criterio se mide sobre las entregas comunes.\\\hline
+\end{longtable}
+
+%==========================================================
+\section*{Hoja 3 de 3}
+
+Conflicto 2: Aplicación móvil nativa frente a plazo, presupuesto y plataforma
+
+\begin{longtable}{|p{2.4cm}|p{13.6cm}|}
+\hline
+Requisitos & R13 vs R08 y R09\\\hline
+Partes y posiciones & M (0,4): pacientes viajan dos horas y regresan sin medicamento, quiere la app móvil R13 en esta versión. T (0,1): Solo mantiene app web; una app nativa para dos plataformas no cabe en plazo ni presupuesto.\\\hline
+Tipo & Estructural (límites de plataforma, plazo y presupuesto con intereses opuestos sobre el alcance\\\hline
+Resolución & Win-Win por intereses: el interés de M es que el paciente sepa antes de viajar si hay medicamento. La app nativa es solo una posición, se reemplaza por una consultora web adaptada a móvil, de solo lectura en el mismo framework y servidor. M cede la app nativa y la garantía de tenerlo en esta versión, gana: una vía móvil real más R11 y R12 asegurados. T cede: aceptar alojar la pág pública y planificarla, gana: eliminar el riesgo de la app nativa y respeta el presupuesto.\\\hline
+Cambio en MoSCoW & R13 nativa pasa a Won't. Nuevo R13-web como Could en esta versión.\\\hline
+\end{longtable}
+
+\textbf{Tabla MoSCoW Final}
+
+\begin{longtable}{|p{1.5cm}|p{3.8cm}|p{10.6cm}|}
+\hline
+Must & R01, R02, R06, R07, R11 & R02 para controlados, R07 alcance mínimo\\\hline
+Should & R03, R12 & R03 dimensionado para pico de pacientes\\\hline
+Could & R05\quad R13-web & R13 para página adaptada a web\\\hline
+Won't & R13 & Se pospone\\\hline
+\end{longtable}
+
+%==========================================================
+\section*{Declaración de uso de inteligencia artificial}
+
+\textbf{Herramienta y versión:} Claude (Anthropic), Claude Sonnet 5.5.
+
+\textbf{Para qué se usó:} únicamente para realizar la transcripción a formato \LaTeX{} del contenido de las fotografías de las hojas escritas a mano en clase, y para armar la estructura del repositorio (plantilla de \texttt{main.tex}, \texttt{README.md} y compilación del PDF). No se usó para editar, modificar, resolver, completar ni corregir las respuestas de la prueba: todo el contenido se transcribió tal cual consta en las hojas que se entregaron al docente.
+
+\textbf{Cómo se verificó:} comparé el PDF línea por línea con las fotografías y las hojas originales, y corregí solo las lecturas que no coincidían con lo escrito en ellas.
+
+\end{document}
